@@ -34,6 +34,5 @@ export const DASHBOARD_EXTERNAL_SITE_LINKS = [
   { label: 'Blog', href: 'https://www.worldmonitor.app/blog/' },
   { label: 'Docs', href: 'https://www.worldmonitor.app/docs/documentation' },
   { label: 'Status', href: 'https://status.worldmonitor.app/' },
-  { label: 'GitHub', href: 'https://github.com/koala73/worldmonitor' },
   { label: 'X', href: 'https://x.com/worldmonitorai' },
 ] as const;
