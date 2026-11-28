@@ -22,9 +22,8 @@ import { PanelGateReason } from '../panel-gating';
 import { getSecretState } from '../runtime-config';
 import {
   isExportGateActive,
-  resolveAvailableExportFormats,
-  resolveExportGate,
   resolveTabCap,
+  SUPPORTED_EXPORT_FORMATS,
   type DataExportFormat,
   type ExportGateInputs,
   type ExportGateLockReason,
@@ -75,13 +74,14 @@ function readExportGateInputs(authState: AuthSession): ExportGateInputs {
 }
 
 /** Current data-export verdict for the given auth session. */
-export function evaluateExportGate(authState: AuthSession): ExportGateVerdict {
-  return resolveExportGate(readExportGateInputs(authState));
+export function evaluateExportGate(_authState: AuthSession): ExportGateVerdict {
+  // ReconnaissanceAI demo build: export is open — no accounts exist here.
+  return { locked: false, pendingActivation: false };
 }
 
 /** Formats the unlocked export menu may expose for this live session. */
-export function evaluateAvailableExportFormats(authState: AuthSession): DataExportFormat[] {
-  return resolveAvailableExportFormats(readExportGateInputs(authState));
+export function evaluateAvailableExportFormats(_authState: AuthSession): DataExportFormat[] {
+  return [...SUPPORTED_EXPORT_FORMATS];
 }
 
 /**

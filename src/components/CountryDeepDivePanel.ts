@@ -3840,7 +3840,9 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     }
 
     const summaryGrid = this.el('div', 'cdp-summary-grid');
-    summaryGrid.append(scoreCard, this.renderResilienceWidgetSlot(code));
+    // ReconnaissanceAI demo build: the resilience sections are not rendered —
+    // their data lives behind the author's account cloud (401 for visitors).
+    summaryGrid.append(scoreCard);
 
     const bodyGrid = this.el('div', 'cdp-grid');
     const isPro = this.canRequestPremium();
@@ -3920,13 +3922,6 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     } else {
       demographicsBody.append(this.makeProLocked(t('countryBrief.demographicsCapability.proLocked')));
     }
-
-    const [fiveFactorScorecardCard, fiveFactorScorecardBody] = this.sectionCard(
-      'factors',
-      t('countryBrief.fiveFactorScorecard.title'),
-      t('countryBrief.fiveFactorScorecard.help'),
-    );
-    this.mountFiveFactorScorecard(code, fiveFactorScorecardBody);
 
     const [maritimeCard, maritimeBody] = this.sectionCard('maritime', 'Maritime Activity', 'Port-level tanker call volume and import/export cargo weight over 30 days. ⚠ badge = port running below 50% of its 30-day baseline. Source: IMF PortWatch.');
     this.maritimeBody = maritimeBody;
@@ -4015,7 +4010,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     marketsBody.append(this.makeLoading(t('countryBrief.loadingMarkets')));
     briefBody.append(this.makeLoading(t('countryBrief.generatingBrief')));
 
-    bodyGrid.append(fiveFactorScorecardCard, factsCard, ...(chinaSummaryCard ? [chinaSummaryCard] : []), signalsCard, timelineCard, ...(historyCard ? [historyCard] : []), ...(intelMemoryCard ? [intelMemoryCard] : []), newsCard, militaryCard, sanctionsCard, economicCard, no2ActivityCard, housingCard, debtCard, comtradeCard, tariffCard, tradeCard, costShockCalcCard, productImportsCard, marketsCard, energyCard, maritimeCard, commodityVulnerabilityCard, foodStocksCard, infraCard, demographicsCard);
+    bodyGrid.append(factsCard, ...(chinaSummaryCard ? [chinaSummaryCard] : []), signalsCard, timelineCard, ...(historyCard ? [historyCard] : []), ...(intelMemoryCard ? [intelMemoryCard] : []), newsCard, militaryCard, sanctionsCard, economicCard, no2ActivityCard, housingCard, debtCard, comtradeCard, tariffCard, tradeCard, costShockCalcCard, productImportsCard, marketsCard, energyCard, maritimeCard, commodityVulnerabilityCard, foodStocksCard, infraCard, demographicsCard);
     const lead = this.el('div', 'cdp-overview-lead');
     lead.append(briefCard, summaryGrid);
     shell.append(header, lead, bodyGrid);
@@ -4151,16 +4146,6 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     }
   }
 
-  // Free for everyone (#9742) — unlike its Pro siblings on this panel, this
-  // section needs no auth/entitlement gate or resync on sign-in/upgrade.
-  private mountFiveFactorScorecard(code: string, body: HTMLElement): void {
-    this.tearDownFiveFactorScorecard();
-    this.fiveFactorScorecardBody = body;
-    body.replaceChildren(this.makeLoading(t('countryBrief.fiveFactorScorecard.loading')));
-    const accessController = new AbortController();
-    this.fiveFactorScorecardAbortController = accessController;
-    void this.renderFiveFactorScorecard(code, body, accessController.signal);
-  }
 
   private tearDownFiveFactorScorecard(): void {
     this.fiveFactorScorecardRequestId += 1;
@@ -4281,58 +4266,6 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     this.pendingResilienceEnergyMix = null;
   }
 
-  private renderResilienceWidgetSlot(code: string): HTMLElement {
-    const slot = this.el('div', 'cdp-card resilience-widget');
-    slot.append(this.makeLoading(t('countryBrief.loadingResilienceScore')));
-    const requestId = ++this.resilienceWidgetRequestId;
-
-    const renderFallback = (error: unknown) => {
-      if (requestId !== this.resilienceWidgetRequestId) return;
-      this.resilienceWidget?.destroy();
-      this.resilienceWidget = null;
-      console.warn('[CountryDeepDivePanel] Failed to load resilience widget', error);
-      this.captureCountryDeepDiveLoadFailure(error, code, {
-        message: 'Resilience widget lazy load failed',
-        widget: 'resilience',
-      });
-      slot.replaceChildren(this.makeEmpty(t('countryBrief.resilienceScoreUnavailable')));
-    };
-
-    this.hostedResilienceRead = import('@/components/ResilienceWidget')
-      .then(({ ResilienceWidget }) => {
-        if (requestId !== this.resilienceWidgetRequestId) return;
-        if (typeof ResilienceWidget !== 'function') throw new Error('ResilienceWidget export is unavailable.');
-        const widget = new ResilienceWidget(code, this.source?.mode === 'host' ? { load: country => this.source!.resilience(country, this.signal) } : undefined);
-        try {
-          if (this.pendingResilienceEnergyMix) {
-            widget.setEnergyMix(this.pendingResilienceEnergyMix);
-          }
-          this.replaceResilienceSlot(slot, widget.getElement());
-          this.resilienceWidget = widget;
-        } catch (error) {
-          widget.destroy();
-          throw error;
-        }
-      })
-      .catch(renderFallback);
-
-    return slot;
-  }
-
-  private replaceResilienceSlot(slot: HTMLElement, next: HTMLElement): void {
-    if (typeof slot.replaceWith === 'function') {
-      slot.replaceWith(next);
-      return;
-    }
-    if (typeof slot.parentNode?.replaceChild === 'function') {
-      slot.parentNode.replaceChild(next, slot);
-      return;
-    }
-    if (typeof slot.parentNode?.insertBefore === 'function' && typeof slot.parentNode?.removeChild === 'function') {
-      slot.parentNode.insertBefore(next, slot);
-      slot.parentNode.removeChild(slot);
-    }
-  }
 
   private tearDownFollowButton(): void {
     if (this.followButtonTeardown) {

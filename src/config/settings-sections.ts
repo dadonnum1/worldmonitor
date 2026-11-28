@@ -114,6 +114,7 @@ export const SETTINGS_GROUPS = [
     id: 'developer', labelKey: 'settings.groups.developer', sections: [
       {
         id: 'api-keys', labelKey: 'settings.sections.apiKeys', descKey: 'settings.descriptions.apiKeys', owner: 'shell', badge: 'pro',
+        available: () => false, // ReconnaissanceAI demo build: no account/API-key surface.
         keywordsKey: 'settings.keywords.apiKeys',
       },
       {
@@ -123,6 +124,7 @@ export const SETTINGS_GROUPS = [
       },
       {
         id: 'mcp-clients', labelKey: 'settings.sections.aiAgents', descKey: 'settings.descriptions.aiAgents', owner: 'shell',
+        available: () => false, // ReconnaissanceAI demo build: no account/MCP surface.
         keywordsKey: 'settings.keywords.aiAgents',
       },
     ],
