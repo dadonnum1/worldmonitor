@@ -7,24 +7,13 @@
  */
 import { escapeHtml } from './sanitize';
 import {
-  DASHBOARD_EXTERNAL_SITE_LINKS,
   DASHBOARD_REFERENCE_LINKS,
 } from '../config/dashboard-reference-links';
 
 export function dashboardSiteLinksHtml(origin: string): string {
-  const base = origin.replace(/\/$/, '');
-  const reference = DASHBOARD_REFERENCE_LINKS.map(({ label, path }) => (
-    `<a class="dashboard-site-links-item" href="${escapeHtml(`${base}${path}`)}"`
-    + ` target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
-  )).join('');
-  const pricing = `<a class="dashboard-site-links-item" href="${escapeHtml(`${base}/pro#pricing`)}"`
-    + ` target="_blank" rel="noopener noreferrer">Pricing</a>`;
-  const external = DASHBOARD_EXTERNAL_SITE_LINKS.map(({ label, href }) => (
-    `<a class="dashboard-site-links-item" href="${escapeHtml(href)}"`
-    + ` target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
-  )).join('');
-  return `<nav aria-label="World Monitor site" class="dashboard-site-links-row">`
-    + `${reference}${pricing}${external}</nav>`;
+  // ReconnaissanceAI demo build: no off-site link row in Settings > About.
+  void origin;
+  return '';
 }
 
 /** Shared anchor HTML for the mobile More menu and any other shell host. */
