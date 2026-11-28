@@ -1,11 +1,9 @@
 import type { Monitor, PanelConfig, MapLayers } from '@/types';
-import { WEB_APP_ORIGIN } from '@/config/web-origin';
 import {
   isStockResearchPath,
   stockResearchSymbolFromPath,
 } from '@/features/stock-research/stock-research-route';
 import { openStockResearchOverlay } from '@/features/stock-research/stock-research-overlay';
-import { openExternalUrl } from '@/services/external-navigation';
 import { normalizeExclusiveChoropleths } from '@/components/resilience-choropleth-utils';
 import type { AppContext } from '@/app/app-context';
 import type { LoadAllDataTrigger } from '@/app/viewport-hydration-ledger';
@@ -3151,7 +3149,8 @@ export class App {
     await this.panelLayout.init();
     markLcpDebug('wm:layout:init-complete');
     this.eventHandlers.setupSearchControls();
-    showProBanner(this.state.container);
+    // ReconnaissanceAI demo build: Pro upsell banner never mounted.
+    void showProBanner;
     this.updateConnectivityUi();
     window.addEventListener('online', this.handleConnectivityChange);
     window.addEventListener('offline', this.handleConnectivityChange);
@@ -3978,81 +3977,17 @@ export class App {
   }
 
   private showFollowedCountriesCapDropToast(kept: number, dropped: number): void {
+    // ReconnaissanceAI demo build: no plan-cap toast (it linked out to the
+    // author's pricing page). Kept and dropped counts are accepted so the
+    // follow flow above behaves exactly as before, minus the upsell.
+    void kept;
+    void dropped;
     if (this.followedCountriesCapDropToastTimer !== null) {
       window.clearTimeout(this.followedCountriesCapDropToastTimer);
       this.followedCountriesCapDropToastTimer = null;
     }
     document.querySelector('.wm-followed-cap-drop-toast')?.remove();
-
-    const toast = document.createElement('div');
-    toast.className = 'wm-followed-cap-drop-toast update-toast';
-    toast.setAttribute('role', 'status');
-    toast.setAttribute('aria-live', 'polite');
-
-    const body = document.createElement('div');
-    body.className = 'update-toast-body';
-
-    const title = document.createElement('div');
-    title.className = 'update-toast-title';
-    title.textContent = 'Follow limit reached';
-
-    const detail = document.createElement('div');
-    detail.className = 'update-toast-detail';
-    const countryWord = dropped === 1 ? 'country was' : 'countries were';
-    detail.textContent = `${kept} kept. ${dropped} ${countryWord} not added because the free plan supports ${FREE_TIER_FOLLOW_LIMIT} followed countries.`;
-
-    body.append(title, detail);
-
-    const action = document.createElement('button');
-    action.type = 'button';
-    action.className = 'update-toast-action';
-    action.dataset.action = 'upgrade';
-    action.textContent = 'Upgrade';
-
-    const dismiss = document.createElement('button');
-    dismiss.type = 'button';
-    dismiss.className = 'update-toast-dismiss';
-    dismiss.dataset.action = 'dismiss';
-    dismiss.setAttribute('aria-label', 'Dismiss');
-    dismiss.textContent = '\u00d7';
-
-    toast.append(body, action, dismiss);
-
-    this.followedCountriesCapDropToastTimer = window.setTimeout(() => {
-      toast.remove();
-      this.followedCountriesCapDropToastTimer = null;
-    }, 8000);
-    toast.addEventListener('click', (e) => {
-      const clickedAction = (e.target as HTMLElement)
-        .closest<HTMLElement>('[data-action]')
-        ?.dataset.action;
-      if (clickedAction === 'upgrade') {
-        // Absolute + routed: the relative form resolved against
-        // tauri://localhost in the desktop WebView (#5911).
-        void openExternalUrl(`${WEB_APP_ORIGIN}/pro#pricing`);
-        if (this.followedCountriesCapDropToastTimer !== null) {
-          window.clearTimeout(this.followedCountriesCapDropToastTimer);
-          this.followedCountriesCapDropToastTimer = null;
-        }
-        toast.remove();
-      } else if (clickedAction === 'dismiss') {
-        if (this.followedCountriesCapDropToastTimer !== null) {
-          window.clearTimeout(this.followedCountriesCapDropToastTimer);
-          this.followedCountriesCapDropToastTimer = null;
-        }
-        toast.remove();
-      }
-    });
-
-    document.body.appendChild(toast);
-    window.requestAnimationFrame(() => toast.classList.add('visible'));
   }
-
-  // Waits for Phase-4 UI modules to finish initialising. WebMCP bindings call
-  // this before touching nullable UI
-  // state so a tool invoked during startup waits rather than throwing;
-  // the timeout guards against a genuinely broken init path hanging the
-  // agent forever.
   private async waitForUiReady(
     signal?: AbortSignal,
     timeoutMs = WEBMCP_UI_READY_TIMEOUT_MS,
