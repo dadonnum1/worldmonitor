@@ -11887,6 +11887,18 @@
       "status": "excluded",
       "references": [
         {
+          "path": "scripts/build-crawlable-corpus.mjs"
+        },
+        {
+          "path": "scripts/build-sitemap.mjs"
+        },
+        {
+          "path": "scripts/discover-content-corpus-pages.mjs"
+        },
+        {
+          "path": "scripts/lib/internal-links.mjs"
+        },
+        {
           "path": "src/config/schema-graph-ids.ts"
         },
         {
@@ -22810,9 +22822,6 @@
           "path": "scripts/build-ai-search.mjs"
         },
         {
-          "path": "scripts/build-crawlable-corpus.mjs"
-        },
-        {
           "path": "scripts/build-open-data-chokepoints.mjs"
         },
         {
@@ -22820,9 +22829,6 @@
         },
         {
           "path": "scripts/build-research-reports.mjs"
-        },
-        {
-          "path": "scripts/build-sitemap.mjs"
         },
         {
           "path": "scripts/build-un-m49-regions.mjs"
@@ -22846,9 +22852,6 @@
           "path": "scripts/deploy-error-canary.mjs"
         },
         {
-          "path": "scripts/discover-content-corpus-pages.mjs"
-        },
-        {
           "path": "scripts/freeze-crawlable-live-pulse.mjs"
         },
         {
@@ -22868,9 +22871,6 @@
         },
         {
           "path": "scripts/lib/grid-clock-sources.mjs"
-        },
-        {
-          "path": "scripts/lib/internal-links.mjs"
         },
         {
           "path": "scripts/lib/notification-email-html.cjs"
