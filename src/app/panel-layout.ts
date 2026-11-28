@@ -296,7 +296,10 @@ export function variantSwitcherHref(
   currentVariant: string,
   isLocal: boolean,
 ): string {
-  return isLocal || currentVariant === targetVariant ? '#' : VARIANT_SWITCHER_DASHBOARD_URLS[targetVariant];
+  // ReconnaissanceAI demo build: single-host deployment — the variant tabs
+  // stay on this dashboard instead of leaving for the author's hosted sites.
+  void targetVariant; void currentVariant; void isLocal;
+  return '#';
 }
 
 // TEMPORARY MIRROR of each panel constructor's footprint (`defaultRowSpan` /
@@ -1268,7 +1271,6 @@ export class PanelLayoutManager implements AppModule {
       hostname: window.location.hostname,
     });
     const referenceLinksHtml = dashboardReferenceAnchorsHtml(referenceOrigin);
-    const pricingHref = `${referenceOrigin}/pro#pricing`;
     const externalSiteLinksHtml = DASHBOARD_EXTERNAL_SITE_LINKS.map(({ label, href }) => (
       `<a href="${href}" target="_blank" rel="noopener">${label}</a>`
     )).join('');
@@ -1426,7 +1428,6 @@ export class PanelLayoutManager implements AppModule {
         <div class="mobile-menu-divider"></div>
         <div class="mobile-menu-footer-links">
           ${referenceLinksHtml}
-          <a href="${pricingHref}" target="_blank" rel="noopener">Pricing</a>
           ${externalSiteLinksHtml}
         </div>
         <div class="mobile-menu-version">v${__APP_VERSION__}</div>
@@ -4199,7 +4200,8 @@ export class PanelLayoutManager implements AppModule {
         block.style.display = isPro ? '' : 'none';
       }
     };
-    const reapply = () => applyProBlockGating(hasPremiumAccess(getAuthState()));
+    // ReconnaissanceAI demo build: the Pro CTA blocks never show.
+    const reapply = () => applyProBlockGating(false);
     reapply();
     this.proBlockUnsubscribe = subscribeAuthState(reapply);
     this.proBlockEntitlementUnsubscribe = onEntitlementChange(reapply);
