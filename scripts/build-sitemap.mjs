@@ -115,7 +115,7 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
     'pro-test/src/index.css',
     'pro-test/src/locales',
     'src/config/products.ts',
-  ]),
+  ], LANDING_DECLARED_LASTMOD_SOURCE),
   route('https://worldmonitor.app/mcp', 'mcp', [
     'api/mcp.ts',
     'api/mcp',
@@ -123,11 +123,11 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
   ]),
   route(`${SITE_ORIGIN}/agent/`, 'agent', [
     'public/agent/index.html',
-  ]),
+  ], LANDING_DECLARED_LASTMOD_SOURCE),
   route(`${SITE_ORIGIN}/trust/`, 'trust', [
     'public/trust/index.html',
     'public/trust/trust.js',
-  ]),
+  ], LANDING_DECLARED_LASTMOD_SOURCE),
   route('https://tech.worldmonitor.app/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
