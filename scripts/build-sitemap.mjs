@@ -13,7 +13,7 @@ import {
   landingHreflangCluster,
 } from '../shared/indexable-landing-locales.ts';
 
-export const SITE_ORIGIN = 'https://www.worldmonitor.app';
+export const SITE_ORIGIN = 'https://reconnaissanceai.com';
 
 /**
  * Local URL-set filename. The root /sitemap.xml is the index; crawlers and
