@@ -11879,12 +11879,12 @@
     },
     {
       "host": "reconnaissanceai.com",
-      "provider": "reconnaissanceai.com",
+      "provider": "ReconnaissanceAI web app",
       "kind": "structured",
       "observed": true,
-      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
-      "attribution": "Credit reconnaissanceai.com and link to the original upstream API/dataset.",
-      "status": "terms-review",
+      "license": "Excluded: ReconnaissanceAI own web application",
+      "attribution": "Excluded from the external-provider count: first-party web origin.",
+      "status": "excluded",
       "references": [
         {
           "path": "src/config/schema-graph-ids.ts"
