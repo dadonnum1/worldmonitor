@@ -917,6 +917,9 @@
           "path": "api/_usage-telemetry.js"
         },
         {
+          "path": "api/wm-session.js"
+        },
+        {
           "path": "scripts/deploy-error-canary.mjs"
         },
         {
@@ -1243,6 +1246,12 @@
       "references": [
         {
           "path": "api/_github-release.js"
+        },
+        {
+          "path": "api/download.js"
+        },
+        {
+          "path": "api/version.js"
         },
         {
           "path": "scripts/check-review-pr-token.mjs"
@@ -11838,6 +11847,42 @@
       "status": "terms-review",
       "references": [
         {
+          "path": "api/analytics-health.js"
+        },
+        {
+          "path": "api/bootstrap.js"
+        },
+        {
+          "path": "api/correlation-runtime-mode.js"
+        },
+        {
+          "path": "api/notification-suppressions.js"
+        },
+        {
+          "path": "api/opensky.js"
+        },
+        {
+          "path": "api/oref-alerts.js"
+        },
+        {
+          "path": "api/polymarket.js"
+        },
+        {
+          "path": "api/reverse-geocode.js"
+        },
+        {
+          "path": "api/rss-proxy.js"
+        },
+        {
+          "path": "api/telegram-feed.js"
+        },
+        {
+          "path": "api/wm-session.js"
+        },
+        {
+          "path": "api/x-feed.js"
+        },
+        {
           "path": "scripts/ais-relay.cjs"
         },
         {
@@ -11874,6 +11919,23 @@
       "references": [
         {
           "path": "shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "reconnaissanceai.com",
+      "provider": "reconnaissanceai.com",
+      "kind": "structured",
+      "observed": true,
+      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
+      "attribution": "Credit reconnaissanceai.com and link to the original upstream API/dataset.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "src/config/schema-graph-ids.ts"
+        },
+        {
+          "path": "src/config/variant-meta.ts"
         }
       ]
     },
@@ -22929,9 +22991,6 @@
         },
         {
           "path": "src/config/schema-graph-ids.ts"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
         },
         {
           "path": "src/embed/embed-url.ts"
