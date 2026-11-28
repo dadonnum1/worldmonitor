@@ -3842,16 +3842,10 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
       historyCard = card;
       new CountryHistory(body, code, this.signal);
 
-      const [memoryCard, memoryBody] = this.sectionCard(
-        'intelMemory',
-        t('countryBrief.intelMemory.title'),
-        t('countryBrief.intelMemory.help'),
-      );
-      intelMemoryCard = memoryCard;
-      this.intelMemoryBody = memoryBody;
-      memoryBody.append(isPro
-        ? this.makeLoading(t('countryBrief.intelMemory.loading'))
-        : this.makeProLocked(t('countryBrief.intelMemory.proLocked')));
+      // ReconnaissanceAI demo build: the Historical Intelligence Memory section
+      // is removed — its data lives in the upstream Convex history store, which
+      // this deployment does not have, so the section could only ever render a
+      // Pro lock. No card is created, so it never registers in the panel.
     }
     const [newsCard, newsBody] = this.sectionCard('news', t('countryBrief.topNews'));
     const [militaryCard, militaryBody] = this.sectionCard('military', t('countryBrief.militaryActivity'));
