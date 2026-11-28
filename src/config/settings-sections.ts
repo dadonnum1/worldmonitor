@@ -85,7 +85,8 @@ export const SETTINGS_GROUPS = [
       {
         id: 'notifications', labelKey: 'header.tabNotifications', descKey: 'settings.descriptions.notifications', owner: 'shell',
         keywordsKey: 'settings.keywords.notifications',
-        available: (f) => !f.isDesktopApp,
+        // ReconnaissanceAI demo build: notifications require an account; hidden here.
+        available: () => false,
       },
     ],
   },
