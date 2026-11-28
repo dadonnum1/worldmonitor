@@ -150,7 +150,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const DEFAULT_ROOT = resolve(__dirname, '..');
 const DEFAULT_OUT_DIR = join(DEFAULT_ROOT, 'public');
-const DEFAULT_BASE_URL = 'https://www.worldmonitor.app';
+const DEFAULT_BASE_URL = 'https://reconnaissanceai.com';
 const SCHEMA_ORG_CONTEXT_URL = 'https://schema.org';
 const RESILIENCE_SNAPSHOT_DIR = 'docs/snapshots';
 const RESILIENCE_SNAPSHOT_RE = /^resilience-ranking-(\d{4}-\d{2}-\d{2})\.json$/;
@@ -271,8 +271,8 @@ export const TOOLS_PAGE_CONTENT_VERSION = '2026-11-17';
 export const RESEARCH_PAGE_CONTENT_VERSION = '2026-09-10';
 const DATASET_LICENSE = {
   '@type': 'CreativeWork',
-  name: 'World Monitor Terms of Service (27 July 2026)',
-  url: 'https://www.worldmonitor.app/docs/terms',
+  name: 'ReconnaissanceAI Terms of Service',
+  url: 'https://reconnaissanceai.com/docs/terms',
 };
 const CII_INDEX_DATASET_DOWNLOAD = 'cii-ranking.json';
 const COUNTRIES_INDEX_DATASET_DOWNLOAD = 'resilience-ranking.json';
@@ -293,12 +293,12 @@ const DATA_CATALOG_FRAGMENT = '#data-catalog';
 // This is the same typed-stub-plus-@id shape blog-site/src/layouts/BlogPost.astro
 // already uses for the canonical Person.
 export const WORLD_MONITOR_ORG = Object.freeze({
-  '@id': 'https://www.worldmonitor.app/#organization',
+  '@id': 'https://reconnaissanceai.com/#organization',
   '@type': 'Organization',
-  name: 'World Monitor',
-  url: 'https://www.worldmonitor.app/',
+  name: 'ReconnaissanceAI',
+  url: 'https://reconnaissanceai.com/',
 });
-export const WEBSITE_ID = 'https://www.worldmonitor.app/#website';
+export const WEBSITE_ID = 'https://reconnaissanceai.com/#website';
 const DEFAULT_SPEAKABLE = Object.freeze({
   '@type': 'SpeakableSpecification',
   cssSelector: ['h1', '.lede'],
@@ -3724,7 +3724,7 @@ function renderStructuredIntelBrief(brief, name, countryCode) {
 
 function isWorldMonitorUrl(url) {
   try {
-    return new URL(url).hostname === 'www.worldmonitor.app';
+    return new URL(url).hostname === 'reconnaissanceai.com';
   } catch {
     return false;
   }
