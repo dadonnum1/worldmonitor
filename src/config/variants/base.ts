@@ -109,7 +109,7 @@ export const MONITOR_COLORS = [
 // Storage keys - shared
 export const STORAGE_KEYS = {
   variant: 'worldmonitor-variant',
-  panels: 'worldmonitor-panels',
+  panels: 'worldmonitor-panels-v2',
   monitors: 'worldmonitor-monitors',
   mapLayers: 'worldmonitor-layers',
   disabledFeeds: 'worldmonitor-disabled-feeds',
