@@ -36,7 +36,7 @@ import { toFlagEmoji } from '@/utils/country-flag';
 import { PORTS } from '@/config/ports';
 import { getChokepointRoutes } from '@/config/trade-routes';
 import { STRATEGIC_WATERWAYS } from '@/config/geo';
-import { hasPremiumAccess, readClientEntitlementBelief, readPremiumAccessGrant } from '@/services/panel-gating';
+import { readClientEntitlementBelief, readPremiumAccessGrant } from '@/services/panel-gating';
 import { getAuthState } from '@/services/auth-state';
 import { trackGateHit } from '@/services/analytics';
 import { fetchBypassOptions, fetchChokepointStatus } from '@/services/supply-chain';
@@ -310,9 +310,8 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
   }
 
   private canRequestPremium(): boolean {
-    return typeof this.source?.canRequestPremium === 'function'
-      ? this.source.canRequestPremium()
-      : hasPremiumAccess(getAuthState());
+    // ReconnaissanceAI demo build: premium data paths are open to every visitor.
+    return true;
   }
 
   public selectTopic(topic: BriefTopic): void {
@@ -823,6 +822,8 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
   }
 
   public syncCountryPremiumSectionsAccess(hasAccess: boolean): void {
+    // ReconnaissanceAI demo build: all country sections are open — no accounts exist here.
+    hasAccess = true;
     this.outputClose?.();
     this.destroyIntelMemory();
     this.costShockCalcAbort?.abort();
@@ -3563,24 +3564,10 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     if (!this.briefBody || data.code !== this.currentCode) return;
     this.briefBody.replaceChildren();
     if (data.accessNotice) {
+      // ReconnaissanceAI demo build: access notices render as a neutral
+      // unavailable note — there are no accounts to sign into here.
       const notice = this.el('div', 'cdp-brief-access');
-      const message = data.accessNotice === 'sign-in' ? 'premium.signInToUnlock'
-        : data.accessNotice === 'pro' ? 'premium.upgradeDesc' : 'countryBrief.briefUnavailable';
-      notice.append(this.el('p', 'panel-locked-desc', t(message)));
-      if (data.accessNotice === 'sign-in') {
-        const button = this.el('button', 'panel-locked-cta', t('auth.signIn'));
-        button.type = 'button';
-        button.addEventListener('click', () => {
-          void import('@/services/clerk')
-            .then(({ openSignIn }) => openSignIn())
-            .catch(() => showToast(t('countryBrief.briefUnavailable')));
-        });
-        notice.append(button);
-      } else if (data.accessNotice === 'pro') {
-        const link = this.el('a', 'panel-locked-cta', t('premium.upgradeToPro'));
-        link.href = '/pro#pricing';
-        notice.append(link);
-      }
+      notice.append(this.el('p', 'panel-locked-desc', t('countryBrief.briefUnavailable')));
       this.briefBody.append(notice);
     }
 
@@ -3776,7 +3763,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     });
     const evidenceButton = this.el('button', 'cdp-action-btn cdp-evidence-export-btn', 'Evidence') as HTMLButtonElement;
     evidenceButton.setAttribute('type', 'button');
-    evidenceButton.setAttribute('title', 'Export evidence bundle as Markdown (PRO)');
+    evidenceButton.setAttribute('title', 'Export evidence bundle as Markdown');
     evidenceButton.addEventListener('click', async () => {
       if (evidenceButton.disabled) return;
       if (!this.canRequestPremium()) {
