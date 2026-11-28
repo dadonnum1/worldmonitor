@@ -77,6 +77,8 @@ export class AuthHeaderWidget {
   }
 
   private renderSignedOut(): void {
+    // ReconnaissanceAI demo build: no accounts, no sign-in surface.
+    return;
     if (!isClerkAuthEnabled()) return;
     // One header account action (#10464): Sign In opens Clerk's modal, whose
     // footer Sign up link creates an account, and the reason says why to.
