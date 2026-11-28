@@ -31,7 +31,7 @@ export const PERSON_ID = 'https://www.worldmonitor.app/blog/authors/elie-habib/#
 export const SOFTWARE_ID = 'https://www.worldmonitor.app/#software';
 
 /** Canonical site origin, used as the Organization/WebSite `url`. */
-export const CANONICAL_ORIGIN = 'https://www.worldmonitor.app/';
+export const CANONICAL_ORIGIN = 'https://reconnaissanceai.com/';
 
 /**
  * Property VALUES every `#software` emitter must assert identically.
