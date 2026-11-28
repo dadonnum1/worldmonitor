@@ -101,7 +101,11 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
   route(`${SITE_ORIGIN}/dashboard`, 'dashboard', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
-  ]),
+    // ReconnaissanceAI fork: the Docker build context has no usable git
+    // history and the committed sitemap has no entry for this origin yet, so
+    // the material-git lastmod resolves to null and validation throws. Use
+    // the landing declared lastmod source (a real YYYY-MM-DD date) instead.
+  ], LANDING_DECLARED_LASTMOD_SOURCE),
   route(`${SITE_ORIGIN}/pro`, 'product', [
     'pro-test/index.html',
     'pro-test/src/App.tsx',
