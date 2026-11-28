@@ -10,7 +10,7 @@
  * Pure: file reading, HTTP and writes belong to scripts/internal-links.mjs.
  */
 
-export const SITE_ORIGIN = 'https://www.worldmonitor.app';
+export const SITE_ORIGIN = 'https://reconnaissanceai.com';
 export const JEV_MODEL = 'jev-1.13.0';
 export const JEV_ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
 // Observed rate on the scan that prompted this tool: 5.44M input tokens billed $0.2285.
