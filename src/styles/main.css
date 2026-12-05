@@ -6536,6 +6536,11 @@ body.playback-mode .status-dot {
   box-shadow: 0 0 10px var(--yellow);
 }
 
+.hotspot-marker.low {
+  background: var(--status-live);
+  box-shadow: 0 0 8px var(--status-live);
+}
+
 .hotspot-label {
   position: absolute;
   top: 16px;
