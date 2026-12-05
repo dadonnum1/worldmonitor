@@ -10350,7 +10350,15 @@ a.prediction-link:hover {
   background: rgba(255, 68, 68, 0.06);
 }
 
-.popup-header.hotspot-popup {
+.popup-header.hotspot-popup.high {
+  background: rgba(255, 68, 68, 0.06);
+}
+
+.popup-header.hotspot-popup.elevated {
+  background: rgba(255, 165, 0, 0.06);
+}
+
+.popup-header.hotspot-popup.low {
   background: rgba(68, 255, 136, 0.06);
 }
 
@@ -10373,7 +10381,27 @@ a.prediction-link:hover {
   white-space: nowrap;
 }
 
-.popup-header.hotspot-popup .popup-title {
+.popup-header.hotspot-popup.high .popup-title {
+  color: var(--red-text, var(--red));
+}
+
+.popup-header.hotspot-popup.elevated .popup-title {
+  color: var(--semantic-elevated-text, var(--semantic-elevated));
+}
+
+.popup-header.hotspot-popup.low .popup-title {
+  color: var(--green-text, var(--green));
+}
+
+.popup-stats.hotspot-stats.high .stat-value {
+  color: var(--red-text, var(--red));
+}
+
+.popup-stats.hotspot-stats.elevated .stat-value {
+  color: var(--semantic-elevated-text, var(--semantic-elevated));
+}
+
+.popup-stats.hotspot-stats.low .stat-value {
   color: var(--green-text, var(--green));
 }
 

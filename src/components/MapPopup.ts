@@ -1283,20 +1283,6 @@ export class MapPopup {
                 </div>
                 <span class="component-value">${Math.round(dynamicScore.components.ciiContribution)}</span>
               </div>
-              <div class="breakdown-row">
-                <span class="component-label">${t('popups.hotspot.components.geo')}</span>
-                <div class="component-bar-bg">
-                  <div class="component-bar geo" style="width: ${dynamicScore.components.geoConvergence}%"></div>
-                </div>
-                <span class="component-value">${Math.round(dynamicScore.components.geoConvergence)}</span>
-              </div>
-              <div class="breakdown-row">
-                <span class="component-label">${t('popups.hotspot.components.military')}</span>
-                <div class="component-bar-bg">
-                  <div class="component-bar military" style="width: ${dynamicScore.components.militaryActivity}%"></div>
-                </div>
-                <span class="component-value">${Math.round(dynamicScore.components.militaryActivity)}</span>
-              </div>
             </div>
           </div>
         ` : ''}
@@ -1352,7 +1338,7 @@ export class MapPopup {
     ` : '';
 
     return `
-      <div class="popup-header hotspot-popup">
+      <div class="popup-header hotspot-popup ${severityClass}">
         <span class="popup-title">${escapeHtml(hotspot.name.toUpperCase())}</span>
         <span class="popup-badge ${severityClass}">${severityText}</span>
         <button class="popup-close" aria-label="${t('common.close')}">×</button>
@@ -1361,7 +1347,7 @@ export class MapPopup {
         ${localizedSubtext ? `<div class="popup-subtitle">${escapeHtml(localizedSubtext)}</div>` : ''}
         ${hotspot.description ? `<p class="popup-description">${escapeHtml(hotspot.description)}</p>` : ''}
         ${escalationSection}
-        <div class="popup-stats">
+        <div class="popup-stats hotspot-stats ${severityClass}">
           ${hotspot.location ? `
             <div class="popup-stat">
               <span class="stat-label">${t('popups.location')}</span>
@@ -1370,7 +1356,7 @@ export class MapPopup {
           ` : ''}
           <div class="popup-stat">
             <span class="stat-label">${t('popups.coordinates')}</span>
-            <span class="stat-value">${escapeHtml(`${hotspot.lat.toFixed(2)}°N, ${hotspot.lon.toFixed(2)}°E`)}</span>
+            <span class="stat-value">${this.formatCoord(hotspot.lat, hotspot.lon)}</span>
           </div>
           <div class="popup-stat">
             <span class="stat-label">${t('popups.status')}</span>
@@ -1409,10 +1395,6 @@ export class MapPopup {
             </details>
           </div>
         ` : ''}
-        <div class="hotspot-gdelt-context" data-hotspot-id="${escapeHtml(hotspot.id)}">
-          <div class="hotspot-gdelt-header">${t('popups.liveIntel')}</div>
-          <div class="hotspot-gdelt-loading">${t('popups.loadingNews')}</div>
-        </div>
       </div>
     `;
   }
