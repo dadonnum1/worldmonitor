@@ -61,7 +61,7 @@ const FULL_PANELS: Record<string, PanelConfig> = {
   science: { name: 'Science', enabled: false, priority: 2 },
   monitors: { name: 'My Monitors', enabled: true, priority: 2 },
   'satellite-fires': { name: 'Fires', enabled: false, priority: 2 },
-  'macro-signals': { name: 'Market Regime', enabled: true, priority: 2 },
+  'macro-signals': { name: 'Market Regime', enabled: false, priority: 2 },
   'fear-greed': { name: 'Fear & Greed', enabled: false, priority: 2 },
   'aaii-sentiment': { name: 'AAII Sentiment', enabled: false, priority: 2 },
   'market-breadth': { name: 'Market Breadth', enabled: false, priority: 2 },
